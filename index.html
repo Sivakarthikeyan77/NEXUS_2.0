@@ -753,6 +753,32 @@
             <p class="view-subtitle">Update your account name, email, or password</p>
           </div>
         </div>
+        <div class="form-card" style="margin-bottom:1.5rem;">
+          <h3 class="form-section-label">Profile Photo</h3>
+          <div class="photo-upload-area" id="pf-photo-area" style="max-width:200px;">
+            <div class="photo-placeholder-large" id="pf-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="photo-placeholder-label">Add Profile Photo</span>
+              <span class="photo-placeholder-hint">Click to upload or use camera</span>
+            </div>
+            <img id="pf-photo-preview" class="photo-preview-large hidden" src="" alt="Profile photo preview" />
+            <div class="photo-actions-stacked hidden" id="pf-photo-actions">
+              <button type="button" class="btn-ghost btn-sm photo-change-btn" data-target="pf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Change Photo
+              </button>
+              <button type="button" class="btn-ghost btn-sm photo-remove-btn" data-target="pf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                Remove
+              </button>
+            </div>
+            <input type="hidden" id="pf-photo-data" />
+          </div>
+          <button type="button" class="btn-primary" id="pf-save-photo-btn" style="margin-top:1rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Profile Photo
+          </button>
+        </div>
         <div class="profile-grid">
           <!-- Account info -->
           <div class="form-card">
