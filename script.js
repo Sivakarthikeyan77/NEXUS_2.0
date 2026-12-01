@@ -7,12 +7,13 @@
 
 /* ── CONSTANTS ── */
 const LS = {
-  ACCOUNTS:  'nexus_accounts',
-  SESSION:   'nexus_session',
-  USERS:     'nexus_users',
-  ACTIVITY:  'nexus_activity',
-  THEME:     'nexus_theme',
-  ACCENT:    'nexus_accent',   /* stores hex string e.g. "#8B5CF6" */
+  ACCOUNTS:       'nexus_accounts',
+  SESSION:        'nexus_session',
+  USERS:          'nexus_users',
+  ACTIVITY:       'nexus_activity',
+  THEME:          'nexus_theme',
+  ACCENT:         'nexus_accent',   /* stores hex string e.g. "#8B5CF6" */
+  ACCOUNT_PHOTOS: 'nexus_account_photos',
 };
 
 /* ── PRESET COLOURS for the picker's preset row ── */
@@ -381,6 +382,16 @@ function saveAccounts(arr) { localStorage.setItem(LS.ACCOUNTS, JSON.stringify(ar
 function saveUsers(arr)    { localStorage.setItem(LS.USERS,    JSON.stringify(arr)); }
 function saveActivity(arr) { localStorage.setItem(LS.ACTIVITY, JSON.stringify(arr)); }
 
+function getAccountPhotos() { return JSON.parse(localStorage.getItem(LS.ACCOUNT_PHOTOS) || '{}'); }
+function saveAccountPhoto(accountId, dataUrl) {
+  const photos = getAccountPhotos();
+  if (dataUrl) { photos[accountId] = dataUrl; } else { delete photos[accountId]; }
+  localStorage.setItem(LS.ACCOUNT_PHOTOS, JSON.stringify(photos));
+}
+function getAccountPhoto(accountId) {
+  return getAccountPhotos()[accountId] || null;
+}
+
 function getMyUsers() {
   if (!currentAccount) return [];
   return getUsers().filter(u => u.ownerId === currentAccount.id);
@@ -474,6 +485,8 @@ function initPhotoAreas() {
   document.getElementById('eu-photo-placeholder').addEventListener('click', () => openPhotoSourceModal('eu'));
   document.getElementById('au-photo-preview').addEventListener('click',     () => openPhotoSourceModal('au'));
   document.getElementById('eu-photo-preview').addEventListener('click',     () => openPhotoSourceModal('eu'));
+  document.getElementById('pf-photo-placeholder').addEventListener('click', () => openPhotoSourceModal('pf'));
+  document.getElementById('pf-photo-preview').addEventListener('click',     () => openPhotoSourceModal('pf'));
 }
 
 function openPhotoSourceModal(prefix) {
@@ -573,7 +586,7 @@ document.addEventListener('click', function (e) {
 
 /* ── Option 2: Live Camera ── */
 document.getElementById('photo-from-camera-btn').addEventListener('click', function () {
-  closePhotoSourceModal();
+  document.getElementById('photo-source-modal').classList.add('hidden');
   openCamera();
 });
 
@@ -880,7 +893,33 @@ function updateSidebarUser() {
   document.getElementById('sidebar-user-email').textContent = currentAccount.email;
   const initial = currentAccount.name.charAt(0).toUpperCase();
   document.getElementById('sidebar-avatar').textContent = initial;
+  updateSidebarProfilePhoto();
 }
+
+function updateSidebarProfilePhoto() {
+  if (!currentAccount) return;
+  const photo = getAccountPhoto(currentAccount.id);
+  const avatar = document.getElementById('sidebar-avatar');
+  if (!avatar) return;
+  if (photo) {
+    avatar.style.backgroundImage    = `url('${photo}')`;
+    avatar.style.backgroundSize     = 'cover';
+    avatar.style.backgroundPosition = 'center';
+    avatar.style.color              = 'transparent';
+  } else {
+    avatar.style.backgroundImage    = '';
+    avatar.style.backgroundSize     = '';
+    avatar.style.backgroundPosition = '';
+    avatar.style.color              = '';
+  }
+}
+
+document.getElementById('pf-save-photo-btn').addEventListener('click', function () {
+  const dataUrl = document.getElementById('pf-photo-data').value || null;
+  saveAccountPhoto(currentAccount.id, dataUrl);
+  updateSidebarProfilePhoto();
+  showToast('Profile photo saved!', 'success');
+});
 
 /* ════════════════════════════════════════════
    DASHBOARD
@@ -1541,6 +1580,12 @@ function loadProfile() {
   clearFormErrors('profile-form');
   clearFormErrors('password-form');
   updatePwStrength('pw-strength-fill', 'pw-strength-label', '');
+  const profilePhoto = getAccountPhoto(currentAccount.id);
+  if (profilePhoto) {
+    applyPhotoToForm('pf', profilePhoto);
+  } else {
+    clearPhotoInForm('pf');
+  }
 }
 
 document.getElementById('profile-form').addEventListener('submit', function (e) {
