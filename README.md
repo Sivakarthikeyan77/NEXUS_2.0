@@ -98,4 +98,3 @@ NEXUS 2.0/
 
 Works in all modern browsers: Chrome, Firefox, Edge, Safari.
 Recommended: Chrome or Edge for best compatibility.
-
